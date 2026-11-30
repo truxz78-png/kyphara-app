@@ -29,7 +29,7 @@
   }
   function nodes(root){var out=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)||p.closest('[translate=no],.notranslate')||!/\p{L}/u.test(n.nodeValue))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});while(w.nextNode())out.push(w.currentNode);return out;}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(cache))}catch(e){}}
-  function show(){document.documentElement.classList.remove('trw');}
+  function show(){document.documentElement.classList.remove('trw');setTimeout(function(){try{window.KyApp&&KyApp.ready()}catch(e){}},120);} // KyApp: the Android app keeps its pink splash until the page is ready
   function run(root,FIX){
     FIX=FIX||{};
     if(lang==='en'){show();return Promise.resolve();}

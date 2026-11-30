@@ -5,6 +5,11 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -26,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int PINK = Color.parseColor("#E8175D");
     private static final int BG = Color.parseColor("#FFF4F7");
     private WebView web;
+    private volatile boolean ready = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +42,21 @@ public class MainActivity extends AppCompatActivity {
         web.setBackgroundColor(BG);
         root.addView(web);
         setContentView(root);
+
+        // Keep the pink splash screen until the page is translated and drawn
+        // (no white page and no spinner). Safety limit: 4 seconds.
+        final View content = findViewById(android.R.id.content);
+        content.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                if (ready) {
+                    content.getViewTreeObserver().removeOnPreDrawListener(this);
+                    return true;
+                }
+                return false;
+            }
+        });
+        new Handler(Looper.getMainLooper()).postDelayed(this::markReady, 4000);
 
         // Android 15+ draws edge to edge: keep content clear of the system bars
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
@@ -48,6 +69,13 @@ public class MainActivity extends AppCompatActivity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void ready() {
+                runOnUiThread(MainActivity.this::markReady);
+            }
+        }, "KyApp");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -69,10 +97,18 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState != null) {
+            ready = true;
             web.restoreState(savedInstanceState);
         } else {
             web.loadUrl(HOME);
         }
+    }
+
+    private void markReady() {
+        if (ready) return;
+        ready = true;
+        View content = findViewById(android.R.id.content);
+        if (content != null) content.invalidate();
     }
 
     // Own pages stay inside the app. Stores open in a Chrome Custom Tab:
