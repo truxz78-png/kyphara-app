@@ -16,6 +16,11 @@ SITE = os.environ.get("SITE", "https://truxz78-png.github.io/kyphara-app/").rstr
 OUT = os.path.join(ROOT, "health")
 UA = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Mobile Safari/537.36"
 SLOW = 3.0      # seconds: more than this is "slow"
+OWNER = "truxz78-png"   # mentioned in the report so GitHub always e-mails it
+# Stores that always block GitHub's US servers (403) but open fine from the Dominican Republic (tested by hand).
+# They only count as a problem if they change to 404/410 or the site disappears.
+KNOWN_BLOCK = {"bbw-me", "vs-me"}
+KNOWN_PREFIX = ("udemy-",)
 problems, notes, lines = [], [], []
 
 
@@ -55,7 +60,7 @@ try:
 except Exception as e:
     links = {}
     problems.append(f"links.json no se puede leer: {e}")
-ok = bad = doubt = 0
+ok = bad = doubt = known = 0
 for lid, d in links.items():
     url = d.get(d.get("active", "primary")) or d.get("primary")
     if not url:
@@ -68,10 +73,12 @@ for lid, d in links.items():
         bad += 1
         problems.append(f"Enlace roto: {lid} ({st or err})")
         lines.append(f"- ❌ {lid}: {st or err}")
+    elif st in (403, 429, 503) and (lid in KNOWN_BLOCK or lid.startswith(KNOWN_PREFIX)):
+        known += 1
     else:
         doubt += 1
         lines.append(f"- ⚠️ {lid}: {st or err} (dudoso: probarlo a mano en el teléfono)")
-lines.append(f"\nResumen: ✅ {ok} bien · ❌ {bad} rotos · ⚠️ {doubt} dudosos (de {len(links)})")
+lines.append(f"\nResumen: ✅ {ok} bien · ℹ️ {known} bloqueo conocido (abren bien desde RD) · ❌ {bad} rotos · ⚠️ {doubt} dudosos (de {len(links)})")
 if doubt:
     notes.append(f"{doubt} enlace(s) dudoso(s): casi siempre es un bloqueo al servidor de EE. UU.; probar a mano desde RD.")
 
@@ -114,7 +121,7 @@ try:
                 problems.append(f"Arranque {label}: errores de JavaScript: {errs[0]}")
             ctx.close()
         b.close()
-    lines.append("\nFotos de la primera pantalla: en Actions → este robot → Artifacts → kyphara-arranque.")
+    lines.append("\nFotos de la primera pantalla: en Actions > este robot > Artifacts > kyphara-arranque.")
 except ImportError:
     lines.append("- (sin Playwright aquí: esta parte solo corre en GitHub)")
 
@@ -152,14 +159,14 @@ for repo, major in sorted(uses):
         continue
     if latest > int(major):
         notes.append(f"GitHub: {repo}@v{major} tiene versión nueva v{latest} (actualizar el workflow con calma).")
-        lines.append(f"- ⚠️ {repo}: v{major} → hay v{latest}")
+        lines.append(f"- ⚠️ {repo}: v{major} -> hay v{latest}")
     else:
         lines.append(f"- ✅ {repo}@v{major}")
 lines.append("\nRecordatorio: abrir la app instalada una vez al mes y mirar cómo arranca (ningún robot reemplaza eso).")
 
 # Report --------------------------------------------------------------------
 status = "❌ Necesita atención" if problems else ("⚠️ Bien, con avisos" if notes else "✅ Todo bien")
-head = [f"# Kyphara · informe semanal · {today:%d %b %Y}", "", f"**Estado: {status}**", ""]
+head = [f"@{OWNER}", "", f"# Kyphara · informe semanal · {today:%d %b %Y}", "", f"**Estado: {status}**", ""]
 if problems:
     head += ["### Problemas"] + [f"- {x}" for x in problems] + [""]
 if notes:
