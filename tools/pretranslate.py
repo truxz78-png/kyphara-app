@@ -3,8 +3,9 @@
 With a pack, the app shows a language instantly and complete (no slow, half-translated page).
 Hand-reviewed texts (FIX in index.html and legal-tr.js) still win over the pack.
 Run it from Termux after changing texts of the page (Google blocks it from GitHub with 429):
-    python3 tools/pretranslate.py            (all languages, about 5-8 minutes)
-    python3 tools/pretranslate.py be uk ru   (only these)
+    python3 tools/pretranslate.py            (all languages; only the NEW or changed texts are sent, so it is quick)
+    python3 tools/pretranslate.py be uk ru   (only these languages)
+    python3 tools/pretranslate.py --all      (translate everything again from zero, slow: Google may answer 429)
 Then: git add tr && git commit -m "Translation packs" && git push
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
@@ -75,9 +76,11 @@ def unprot(v):
     return re.sub(r'XQ7|Xq7|xq7|ХQ7|XК7', BRAND, v)
 
 
-def pack(lang, items):
-    res, chunks, cur, n = {}, [], [], 0
-    for k in items:
+def pack(lang, items, old=None):
+    res = {k: v for k, v in (old or {}).items() if k in items}   # keep what is already translated
+    todo = [k for k in items if k not in res]
+    chunks, cur, n = [], [], 0
+    for k in todo:
         if n + len(k) > 1500 and cur: chunks.append(cur); cur, n = [], 0
         cur.append(k); n += len(k) + 1
     if cur: chunks.append(cur)
@@ -99,20 +102,28 @@ def pack(lang, items):
 
 def main():
     menu = re.search(r"const LANGS=\{(.*?)\};", read('index.html')).group(1)
-    langs = sys.argv[1:] or re.findall(r"(?:^|,)'?([a-zA-Z-]+)'?:'", menu)
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    langs = args or re.findall(r"(?:^|,)'?([a-zA-Z-]+)'?:'", menu)
     langs = [l for l in langs if l != 'en']
     items = texts()
     os.makedirs(OUT, exist_ok=True)
     print(f'{len(items)} texts x {len(langs)} languages')
+    full = '--all' in sys.argv
     bad = []
     for i, lang in enumerate(langs, 1):
         try:
-            res = pack(lang, items)
+            prev = {}
+            fn = os.path.join(OUT, lang + '.json')
+            if not full and os.path.exists(fn):
+                try: prev = json.load(open(fn, encoding='utf-8'))
+                except Exception: prev = {}
+            res = pack(lang, items, prev)
             miss = [k for k in items if k not in res]
             with open(os.path.join(OUT, lang + '.json'), 'w', encoding='utf-8') as f:
                 json.dump(res, f, ensure_ascii=False, separators=(',', ':'))
             print(f'[{i}/{len(langs)}] {lang}: {len(res)}/{len(items)}' + (f'  ({len(miss)} missing)' if miss else ' ✓'))
             if miss: bad.append(lang)
+            time.sleep(1.5)   # a short pause between languages so Google does not answer 429
         except Exception as e:
             print(f'[{i}/{len(langs)}] {lang}: ERROR {e}'); bad.append(lang)
     print('Done.' if not bad else 'Run again for: ' + ' '.join(bad))
