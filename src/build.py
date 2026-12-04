@@ -23,7 +23,8 @@ G = {
 'middle-east': S('bbw-me', 'Bath & Body Works', 'Bath & Body Works', 'Body mists, lotions, shower gels and candles', nt=True)
        + S('vs-me', "Victoria's Secret", "Victoria's Secret Beauty", 'Fragrances, body mists and beauty gift sets', nt=True)
        + S('vperfumes', 'Vperfumes', 'Vperfumes', 'Designer and niche perfumes, bakhoor and gift sets', nt=True)
-       + S('dermazone', 'DermaZone', 'DermaZone', 'Korean skincare, hair care and dermocosmetics', nt=True),
+       + S('dermazone', 'DermaZone', 'DermaZone', 'Korean skincare, hair care and dermocosmetics', nt=True)
+       + S('gold-apple', 'Gold Apple', 'Gold Apple', 'Luxury makeup, fragrances and skincare from top brands', nt=True),
 'men': S('ae-beard', 'AliExpress', 'Beard and shaving', 'Beard oils, balms, trimmers and shavers'),
 'shipping': S('planet-express', 'Planet Express', 'US address for your orders', 'Get a US address and ship your online purchases anywhere.', 'Go to')
           + S('shipito', 'Shipito', 'Worldwide package forwarding', 'US warehouse address and package forwarding worldwide.', 'Go to'),
