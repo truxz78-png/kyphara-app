@@ -18,7 +18,8 @@ G = {
 'hair': S('ae-hair', 'AliExpress', 'Hair care', 'Hair oils, shampoos, treatments and hair tools'),
 'nails': S('ae-nails', 'AliExpress', 'Nails', 'Gel polish, UV lamps, nail art and press-on nails'),
 'india': S('nykaa', 'Nykaa', 'Nykaa', "India's leading beauty store: makeup, skincare, hair care and fragrance", nt=True)
-       + S('hok-makeup', 'HOK Makeup', 'HOK Makeup', 'Makeup and Korean beauty brands', nt=True),
+       + S('hok-makeup', 'HOK Makeup', 'HOK Makeup', 'Makeup and Korean beauty brands', nt=True)
+       + S('plum', 'Plum', 'Plum', 'Vegan skincare, hair care and makeup', nt=True),
 'luxury': S('forest-essentials', 'Forest Essentials', 'Forest Essentials', 'Luxury Ayurvedic skincare, hair care and fragrances from India', nt=True),
 'middle-east': S('bbw-me', 'Bath & Body Works', 'Bath & Body Works', 'Body mists, lotions, shower gels and candles', nt=True)
        + S('vs-me', "Victoria's Secret", "Victoria's Secret Beauty", 'Fragrances, body mists and beauty gift sets', nt=True)
