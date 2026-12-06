@@ -29,5 +29,6 @@
   "gold-apple": {"primary": "https://grfpr.com/g/i7sehtjqw4f977a19decb5ff4dab56/", "backup": "", "official": "https://goldapple.ae/", "active": "primary"},
   "joico-br": {"primary": "https://tsygg.com/g/2s0ndnn057f977a19decd50d242213/", "backup": "", "official": "https://www.joico.com.br/", "active": "primary"},
   "puravida-br": {"primary": "https://naiawork.com/g/ilxe95r7waf977a19dec179a3ea1a2/", "backup": "", "official": "https://www.puravida.com.br/", "active": "primary"},
-  "miravia-es": {"primary": "https://sgkaa.com/g/7xeenx9ms2f977a19dec903dd028f6/?ulp=https%3A%2F%2Fwww.miravia.es%2Fc%2Fmaquillaje-16111%2F", "backup": "", "official": "https://www.miravia.es/c/maquillaje-16111/", "active": "primary"}
+  "miravia-es": {"primary": "https://sgkaa.com/g/7xeenx9ms2f977a19dec903dd028f6/?ulp=https%3A%2F%2Fwww.miravia.es%2Fc%2Fmaquillaje-16111%2F", "backup": "", "official": "https://www.miravia.es/c/maquillaje-16111/", "active": "primary"},
+  "doctorslon-kz": {"primary": "https://yknhc.com/g/ttfls6sqise7453e0940ef285ae838/", "backup": "", "official": "https://doctorslon.kz/", "active": "primary"}
 }

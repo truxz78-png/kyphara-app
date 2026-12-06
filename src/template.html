@@ -73,7 +73,7 @@ footer a{margin:0 8px}
 </header>
 
 <nav class="bar" id="bar"><div class="wrap"><div class="barhead"><button type="button" id="secBtn" aria-expanded="true"><span>Sections</span> <b class="notranslate" id="secSign">–</b></button></div><div id="navbar">
-<a href="#women">Women</a><a href="#men">Men</a><a href="#worldwide">Worldwide stores</a><a href="#luxury">Luxury</a><a href="#india">India</a><a href="#middle-east">Middle East</a><a href="#brazil" data-cc="BR">Brazil</a><a href="#spain" data-cc="ES PT">Spain &amp; Portugal</a><a href="#guides">Beauty guides</a><a href="#shipping">Shipping</a><a href="#courses">Courses</a>
+<a href="#women">Women</a><a href="#men">Men</a><a href="#worldwide">Worldwide stores</a><a href="#luxury">Luxury</a><a href="#india">India</a><a href="#middle-east">Middle East</a><a href="#brazil" data-cc="BR">Brazil</a><a href="#spain" data-cc="ES PT">Spain &amp; Portugal</a><a href="#kazakhstan" data-cc="KZ">Kazakhstan</a><a href="#guides">Beauty guides</a><a href="#shipping">Shipping</a><a href="#courses">Courses</a>
 </div></div></nav>
 
 <main class="wrap">
@@ -106,6 +106,9 @@ footer a{margin:0 8px}
 
 <section id="spain" data-cc="ES PT"><details><summary><span class="ic">🇪🇺</span><div><h2>Spain &amp; Portugal</h2><small>Beauty stores that deliver only in Spain and Portugal</small></div></summary><div class="body">
 @@spain@@</div></details></section>
+
+<section id="kazakhstan" data-cc="KZ"><details><summary><span class="ic">🇰🇿</span><div><h2>Kazakhstan</h2><small>Beauty stores that deliver only in Kazakhstan</small></div></summary><div class="body">
+@@kazakhstan@@</div></details></section>
 
 <section id="guides"><details><summary><span class="ic">📖</span><div><h2>Beauty guides</h2><small>Skin type, daily routine, undertone, nails, beard and perfume</small></div></summary><div class="body guide">
 <h3>What is your skin type?</h3>
@@ -167,14 +170,15 @@ apply(LINKS);
 fetch('links.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j)apply(j)}).catch(()=>{});
 document.getElementById('discBtn').onclick=function(){const d=document.getElementById('disc');d.classList.toggle('open');this.textContent=d.classList.contains('open')?'Hide':'About these links';if(window.__tr)window.__tr(this);};
 // country-only sections: shown only when the phone's time zone (or language region) is from that country.
-// To test from another country open the page with ?cc=BR, ?cc=MX, ?cc=ES or ?cc=PT
+// To test from another country open the page with ?cc=BR, ?cc=MX, ?cc=ES, ?cc=PT or ?cc=KZ
 (function(){let cc='';try{cc=(new URLSearchParams(location.search).get('cc')||'').toUpperCase();}catch(e){}
  if(!cc){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
   if(/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha|Eirunepe)$/.test(tz))cc='BR';
   else if(/^(Europe\/Madrid|Africa\/Ceuta|Atlantic\/Canary)$/.test(tz))cc='ES';
   else if(/^(Europe\/Lisbon|Atlantic\/(Madeira|Azores))$/.test(tz))cc='PT';
+  else if(/^Asia\/(Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda)$/.test(tz))cc='KZ';
   else if(/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(tz))cc='MX';
-  else if(!tz){const m=((navigator.languages&&navigator.languages[0])||navigator.language||'').match(/-(BR|ES|PT|MX)$/i);if(m)cc=m[1].toUpperCase();}}
+  else if(!tz){const m=((navigator.languages&&navigator.languages[0])||navigator.language||'').match(/-(BR|ES|PT|MX|KZ)$/i);if(m)cc=m[1].toUpperCase();}}
  document.querySelectorAll('[data-cc]').forEach(e=>{if(cc&&e.dataset.cc.split(' ').includes(cc))e.classList.add('cc-on');else e.remove();});
 })();
 // section bar: folds when you scroll, "Sections +" opens it again

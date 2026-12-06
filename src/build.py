@@ -27,6 +27,7 @@ G = {
        + S('gold-apple', 'Gold Apple', 'Gold Apple', 'Luxury makeup, fragrances and skincare from top brands', nt=True),
 'brazil': S('joico-br', 'Joico', 'Joico', 'Professional hair care: shampoos, masks and treatments', nt=True)
        + S('puravida-br', 'Puravida', 'Puravida', 'Collagen supplements for skin, hair and nails', nt=True),
+'kazakhstan': S('doctorslon-kz', 'Doctorslon', 'Doctorslon', 'Skincare, makeup and dermocosmetics', nt=True),
 'spain': S('miravia-es', 'Miravia', 'Miravia', 'Makeup from popular brands at good prices', nt=True),
 'men': S('ae-beard', 'AliExpress', 'Beard and shaving', 'Beard oils, balms, trimmers and shavers'),
 'shipping': S('planet-express', 'Planet Express', 'US address for your orders', 'Get a US address and ship your online purchases anywhere.', 'Go to')
