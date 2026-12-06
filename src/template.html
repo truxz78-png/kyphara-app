@@ -198,6 +198,7 @@ document.getElementById('skin').onchange=function(){const o=document.getElementB
 (function(){
 const LANGS={en:'English',es:'Español',af:'Afrikaans',sq:'Shqip',am:'አማርኛ',ar:'العربية',hy:'Հայերեն',az:'Azərbaycan',eu:'Euskara',be:'Беларуская',bn:'বাংলা',bg:'Български',my:'မြန်မာ',ca:'Català','zh-CN':'中文（简体）','zh-TW':'中文（繁體）',hr:'Hrvatski',cs:'Čeština',da:'Dansk',nl:'Nederlands',et:'Eesti',tl:'Filipino',fi:'Suomi',fr:'Français',gl:'Galego',ka:'ქართული',de:'Deutsch',el:'Ελληνικά',gu:'ગુજરાતી',iw:'עברית',hi:'हिन्दी',hu:'Magyar',is:'Íslenska',id:'Bahasa Indonesia',it:'Italiano',ja:'日本語',kn:'ಕನ್ನಡ',kk:'Қазақ',km:'ខ្មែរ',ko:'한국어',ky:'Кыргызча',lo:'ລາວ',lv:'Latviešu',lt:'Lietuvių',mk:'Македонски',ms:'Bahasa Melayu',ml:'മലയാളം',mr:'मराठी',mn:'Монгол',ne:'नेपाली',no:'Norsk',fa:'فارسی',pl:'Polski',pt:'Português',pa:'ਪੰਜਾਬੀ',ro:'Română',ru:'Русский',sr:'Српски',si:'සිංහල',sk:'Slovenčina',sl:'Slovenščina',sw:'Kiswahili',sv:'Svenska',ta:'தமிழ்',te:'తెలుగు',th:'ไทย',tr:'Türkçe',uk:'Українська',ur:'اردو',vi:'Tiếng Việt',zu:'isiZulu'};
 const sel=document.getElementById('lang');
+{const o=document.createElement('option');o.value='auto';o.textContent='📱 Auto';sel.appendChild(o);}
 for(const k in LANGS){const o=document.createElement('option');o.value=k;o.textContent=LANGS[k];sel.appendChild(o);}
 function norm(c){c=(c||'en').toLowerCase();if(c.startsWith('zh'))return /tw|hk|mo|hant/.test(c)?'zh-TW':'zh-CN';const b=c.split('-')[0];return {fil:'tl',he:'iw',nb:'no',nn:'no',jv:'jw'}[b]||b;}
 let saved=null;try{saved=localStorage.getItem('kyphara-lang')}catch(e){}
@@ -206,9 +207,10 @@ if(!LANGS[lang]){const o=document.createElement('option');o.value=lang;o.textCon
 sel.value=lang;
 document.getElementById('langcode').textContent=(lang==='zh-CN'?'中文':lang==='zh-TW'?'繁中':lang.split('-')[0].toUpperCase());
 const FIX=@@FIX@@;
+{const a=(FIX[lang]||{})['Automatic (phone language)'];if(a)sel.options[0].textContent='📱 '+a;}
 window.__tr=el=>KyTr.run(el,FIX[lang]);
 document.documentElement.lang=lang;document.documentElement.dir=['ar','iw','fa','ur'].includes(lang)?'rtl':'ltr';
-sel.onchange=()=>{try{localStorage.setItem('kyphara-lang',sel.value)}catch(e){}location.reload();};
+sel.onchange=()=>{try{if(sel.value==='auto')localStorage.removeItem('kyphara-lang');else localStorage.setItem('kyphara-lang',sel.value)}catch(e){}location.reload();};
 KyTr.run(document.body,FIX[lang]);
 })();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
