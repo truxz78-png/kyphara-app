@@ -34,7 +34,7 @@ nav.bar.closed #navbar{display:none}
 nav.bar a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;background:var(--card)}
 nav.bar a.on{color:#fff;background:var(--pink);border-color:var(--pink);font-weight:600}
 .lang{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:8px;padding:3px 8px;font:600 12px Inter,sans-serif;letter-spacing:.04em;z-index:10;cursor:pointer}.lang .ic{font-size:12px}.lang .car{font-size:9px;opacity:.85}.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.lang select option{color:#2B0A17;background:#fff}
-section{margin:18px 0}
+section{margin:18px 0}[data-cc]:not(.cc-on){display:none!important}
 details{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(232,23,93,.06)}
 summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px}
 summary::-webkit-details-marker{display:none}
@@ -72,7 +72,7 @@ footer a{margin:0 8px}
 </header>
 
 <nav class="bar" id="bar"><div class="wrap"><div class="barhead"><button type="button" id="secBtn" aria-expanded="true"><span>Sections</span> <b class="notranslate" id="secSign">–</b></button></div><div id="navbar">
-<a href="#women">Women</a><a href="#men">Men</a><a href="#worldwide">Worldwide stores</a><a href="#luxury">Luxury</a><a href="#india">India</a><a href="#middle-east">Middle East</a><a href="#guides">Beauty guides</a><a href="#shipping">Shipping</a><a href="#courses">Courses</a>
+<a href="#women">Women</a><a href="#men">Men</a><a href="#worldwide">Worldwide stores</a><a href="#luxury">Luxury</a><a href="#india">India</a><a href="#middle-east">Middle East</a><a href="#brazil" data-cc="BR">Brazil</a><a href="#spain" data-cc="ES PT">Spain &amp; Portugal</a><a href="#guides">Beauty guides</a><a href="#shipping">Shipping</a><a href="#courses">Courses</a>
 </div></div></nav>
 
 <main class="wrap">
@@ -99,6 +99,12 @@ footer a{margin:0 8px}
 
 <section id="middle-east"><details><summary><span class="ic">🏙️</span><div><h2>Middle East</h2><small>Beauty stores that deliver in the UAE, Saudi Arabia and the Gulf</small></div></summary><div class="body">
 @@middle-east@@</div></details></section>
+
+<section id="brazil" data-cc="BR"><details><summary><span class="ic">🇧🇷</span><div><h2>Brazil</h2><small>Beauty stores that deliver only in Brazil</small></div></summary><div class="body">
+@@brazil@@</div></details></section>
+
+<section id="spain" data-cc="ES PT"><details><summary><span class="ic">🇪🇺</span><div><h2>Spain &amp; Portugal</h2><small>Beauty stores that deliver only in Spain and Portugal</small></div></summary><div class="body">
+@@spain@@</div></details></section>
 
 <section id="guides"><details><summary><span class="ic">📖</span><div><h2>Beauty guides</h2><small>Skin type, daily routine, undertone, nails, beard and perfume</small></div></summary><div class="body guide">
 <h3>What is your skin type?</h3>
@@ -159,6 +165,17 @@ function apply(L){document.querySelectorAll('a[data-link]').forEach(a=>{const e=
 apply(LINKS);
 fetch('links.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j)apply(j)}).catch(()=>{});
 document.getElementById('discBtn').onclick=function(){const d=document.getElementById('disc');d.classList.toggle('open');this.textContent=d.classList.contains('open')?'Hide':'About these links';if(window.__tr)window.__tr(this);};
+// country-only sections: shown only when the phone's time zone (or language region) is from that country.
+// To test from another country open the page with ?cc=BR, ?cc=MX, ?cc=ES or ?cc=PT
+(function(){let cc='';try{cc=(new URLSearchParams(location.search).get('cc')||'').toUpperCase();}catch(e){}
+ if(!cc){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  if(/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha|Eirunepe)$/.test(tz))cc='BR';
+  else if(/^(Europe\/Madrid|Africa\/Ceuta|Atlantic\/Canary)$/.test(tz))cc='ES';
+  else if(/^(Europe\/Lisbon|Atlantic\/(Madeira|Azores))$/.test(tz))cc='PT';
+  else if(/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(tz))cc='MX';
+  else if(!tz){const m=((navigator.languages&&navigator.languages[0])||navigator.language||'').match(/-(BR|ES|PT|MX)$/i);if(m)cc=m[1].toUpperCase();}}
+ document.querySelectorAll('[data-cc]').forEach(e=>{if(cc&&e.dataset.cc.split(' ').includes(cc))e.classList.add('cc-on');else e.remove();});
+})();
 // section bar: folds when you scroll, "Sections +" opens it again
 const navs=[...document.querySelectorAll('#navbar a')];
 const bar=document.getElementById('bar'),secSign=document.getElementById('secSign');
