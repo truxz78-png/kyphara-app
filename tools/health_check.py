@@ -19,7 +19,7 @@ SLOW = 3.0      # seconds: more than this is "slow"
 OWNER = "truxz78-png"   # mentioned in the report so GitHub always e-mails it
 # Stores that always block GitHub's US servers (403) but open fine from the Dominican Republic (tested by hand).
 # They only count as a problem if they change to 404/410 or the site disappears.
-KNOWN_BLOCK = {"bbw-me", "vs-me"}
+KNOWN_BLOCK = {"bbw-me", "vs-me", "kama-in", "nazih-sa"}
 KNOWN_PREFIX = ("udemy-",)
 problems, notes, lines = [], [], []
 

@@ -16,10 +16,13 @@ G = {
 'makeup': S('ae-makeup', 'AliExpress', 'Makeup', 'Palettes, lipsticks, brushes and makeup kits'),
 'skincare': S('ae-skincare', 'AliExpress', 'Skincare', 'Cleansers, serums, masks and moisturizers'),
 'hair': S('ae-hair', 'AliExpress', 'Hair care', 'Hair oils, shampoos, treatments and hair tools'),
+'hair-extra': S('ae-wigs', 'AliExpress', 'Wigs', 'Human hair and synthetic wigs, lace front and headband wigs'),
+'lashes': S('ae-lashes', 'AliExpress', 'False eyelashes', 'Strip lashes, lash clusters and eyelash extension kits'),
 'nails': S('ae-nails', 'AliExpress', 'Nails', 'Gel polish, UV lamps, nail art and press-on nails'),
 'india': S('nykaa', 'Nykaa', 'Nykaa', "India's leading beauty store: makeup, skincare, hair care and fragrance", nt=True)
        + S('hok-makeup', 'HOK Makeup', 'HOK Makeup', 'Makeup and Korean beauty brands', nt=True)
-       + S('plum', 'Plum', 'Plum', 'Vegan skincare, hair care and makeup', nt=True),
+       + S('plum', 'Plum', 'Plum', 'Vegan skincare, hair care and makeup', nt=True)
+       + S('kama-in', 'Kama Ayurveda', 'Kama Ayurveda', 'Ayurvedic skincare, hair care and body care', nt=True).replace('<div class="store">', '<div class="store" data-cc="IN">', 1),
 'luxury': S('forest-essentials', 'Forest Essentials', 'Forest Essentials', 'Luxury Ayurvedic skincare, hair care and fragrances from India', nt=True),
 'middle-east': S('bbw-me', 'Bath & Body Works', 'Bath & Body Works', 'Body mists, lotions, shower gels and candles', nt=True)
        + S('vs-me', "Victoria's Secret", "Victoria's Secret Beauty", 'Fragrances, body mists and beauty gift sets', nt=True)
@@ -28,7 +31,8 @@ G = {
        + S('gold-apple', 'Gold Apple', 'Gold Apple', 'Luxury makeup, fragrances and skincare from top brands', nt=True),
 'brazil': S('joico-br', 'Joico', 'Joico', 'Professional hair care: shampoos, masks and treatments', nt=True)
        + S('puravida-br', 'Puravida', 'Puravida', 'Collagen supplements for skin, hair and nails', nt=True),
-'kazakhstan': S('doctorslon-kz', 'Doctorslon', 'Doctorslon', 'Skincare, makeup and dermocosmetics', nt=True),
+'kazakhstan': S('doctorslon-kz', 'Doctorslon', 'Doctorslon', 'Oral care, whitening and beauty care', nt=True),
+'saudi': S('nazih-sa', 'Nazih', 'Nazih', 'Perfumes, makeup and skincare from top brands', nt=True),
 'spain': S('miravia-es', 'Miravia', 'Miravia', 'Makeup from popular brands at good prices', nt=True),
 'men': S('ae-beard', 'AliExpress', 'Beard and shaving', 'Beard oils, balms, trimmers and shavers'),
 'shipping': S('planet-express', 'Planet Express', 'US address for your orders', 'Get a US address and ship your online purchases anywhere.', 'Go to')
