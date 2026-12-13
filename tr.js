@@ -41,7 +41,7 @@
       var need=[];ns.forEach(function(n){if(!look(n)){var c=clean(n.__orig);if(need.indexOf(c)<0)need.push(c);}});
       if(!need.length)return;
       var b=batch(need);b.then(function(){apply();save();}); // late answers still get applied
-      return Promise.race([b,new Promise(function(r){setTimeout(r,8000)})]);
+      return Promise.race([b,new Promise(function(r){setTimeout(r,3500)})]);
     }).then(function(){apply();show();save();});
   }
   window.KyTr={lang:lang,run:run,norm:norm};
