@@ -47,17 +47,24 @@ def texts():
     return out + [d for d in dyn if d not in out]
 
 
+HOSTS = ['translate.googleapis.com', 'translate.google.com', 'clients5.google.com']   # if one host says 429, try the next
+
+
 def gt(lang, lines, tries=4):
-    url = ('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + lang +
-           '&dt=t&q=' + urllib.parse.quote('\n'.join(lines)))
+    q = '&dt=t&q=' + urllib.parse.quote('\n'.join(lines))
+    last = None
     for i in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
-                j = json.load(r)
-            out = ''.join(x[0] for x in j[0]).split('\n')
-            return [s.strip() for s in out]
-        except Exception as e:
-            last = e; time.sleep(3 * (i + 1))
+        for host in HOSTS:
+            url = f'https://{host}/translate_a/single?client=gtx&sl=en&tl={lang}' + q
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+                    j = json.load(r)
+                out = ''.join(x[0] for x in j[0]).split('\n')
+                return [s.strip() for s in out]
+            except Exception as e:
+                last = e
+                if getattr(e, 'code', None) != 429: break   # other errors: do not try the other hosts now
+        time.sleep(3 * (i + 1))
     raise last
 
 
@@ -126,7 +133,23 @@ def main():
             time.sleep(1.5)   # a short pause between languages so Google does not answer 429
         except Exception as e:
             print(f'[{i}/{len(langs)}] {lang}: ERROR {e}'); bad.append(lang)
-    print('Done.' if not bad else 'Run again for: ' + ' '.join(bad))
+    if bad:   # second round: Google usually lets them through after a pause
+        print(f'Waiting 60 s and trying again: {" ".join(bad)}'); time.sleep(60)
+        again, bad = bad, []
+        for lang in again:
+            try:
+                fn = os.path.join(OUT, lang + '.json')
+                prev = json.load(open(fn, encoding='utf-8')) if os.path.exists(fn) else {}
+                res = pack(lang, items, prev)
+                with open(fn, 'w', encoding='utf-8') as f:
+                    json.dump(res, f, ensure_ascii=False, separators=(',', ':'))
+                miss = [k for k in items if k not in res]
+                print(f'[again] {lang}: {len(res)}/{len(items)}' + (f'  ({len(miss)} missing)' if miss else ' ✓'))
+                if miss: bad.append(lang)
+                time.sleep(1.5)
+            except Exception as e:
+                print(f'[again] {lang}: ERROR {e}'); bad.append(lang)
+    print('Done.' if not bad else 'Run again later for: ' + ' '.join(bad))
 
 
 if __name__ == '__main__':
