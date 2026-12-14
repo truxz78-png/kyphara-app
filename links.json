@@ -35,5 +35,6 @@
   "ae-wigs": {"primary": "https://rzekl.com/g/1e8d114494f977a19dec16525dc3e8/?ulp=https%3A%2F%2Fwww.aliexpress.com%2Fw%2Fwholesale-wigs.html", "backup": "", "official": "https://www.aliexpress.com/w/wholesale-wigs.html", "active": "primary"},
   "ae-lashes": {"primary": "https://rzekl.com/g/1e8d114494f977a19dec16525dc3e8/?ulp=https%3A%2F%2Fwww.aliexpress.com%2Fw%2Fwholesale-false-eyelashes.html", "backup": "", "official": "https://www.aliexpress.com/w/wholesale-false-eyelashes.html", "active": "primary"},
   "kama-in": {"primary": "https://tjzuh.com/g/yqewe0ii4cf977a19dec238bfeb32d/", "backup": "", "official": "https://www.kamaayurveda.com/", "active": "primary"},
-  "nazih-sa": {"primary": "https://wpmsx.com/g/ymc795qmu0f977a19dec6cde95af8d/", "backup": "", "official": "https://www.nazih.sa/", "active": "primary"}
+  "nazih-sa": {"primary": "https://wpmsx.com/g/ymc795qmu0f977a19dec6cde95af8d/", "backup": "", "official": "https://www.nazih.sa/", "active": "primary"},
+  "sasa": {"primary": "https://trackerpro.org/6b1f2a35e898b", "backup": "", "official": "https://www.sasa.com/", "active": "primary"}
 }

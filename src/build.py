@@ -12,7 +12,8 @@ def S(lid, brand, title, desc, label='Shop on', nt=False):
 C = lambda lid, title, desc, brand='Udemy': S(lid, brand, title, desc, 'Browse on')
 G = {
 'w-stores': S('shein-beauty', 'SHEIN', 'SHEIN Beauty', 'Makeup, nails, wigs and beauty tools at low prices', nt=True),
-'stores': S('foreo', 'FOREO', 'FOREO', 'Facial cleansing brushes and skincare devices from Sweden', nt=True),
+'stores': S('foreo', 'FOREO', 'FOREO', 'Facial cleansing brushes and skincare devices from Sweden', nt=True)
+       + S('sasa', 'Sa Sa', 'Sa Sa', 'Skincare, makeup and fragrances from Asian and international brands', nt=True),
 'makeup': S('ae-makeup', 'AliExpress', 'Makeup', 'Palettes, lipsticks, brushes and makeup kits'),
 'skincare': S('ae-skincare', 'AliExpress', 'Skincare', 'Cleansers, serums, masks and moisturizers'),
 'hair': S('ae-hair', 'AliExpress', 'Hair care', 'Hair oils, shampoos, treatments and hair tools'),
