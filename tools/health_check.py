@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Kyphara weekly health robot (Mondays). It only CHECKS and REPORTS: it never changes the app, the links or the texts.
+"""Kyphara weekly health robot (Mondays). It CHECKS and REPORTS. The only thing it may change is links.json:
+if a store's main link is broken (404/410/site gone) and its backup link works, it switches that store to the
+backup ("Plan B"), and back to the main link when the main one works again. It never changes texts or code.
 
 1. Pages: index, privacy, terms, tr.js and links.json open and keep their key parts.
 2. Store links: every link in links.json opens (404/410/no site = broken; 403/429/5xx = doubtful, test by hand from the phone).
@@ -19,7 +21,7 @@ SLOW = 3.0      # seconds: more than this is "slow"
 OWNER = "truxz78-png"   # mentioned in the report so GitHub always e-mails it
 # Stores that always block GitHub's US servers (403) but open fine from the Dominican Republic (tested by hand).
 # They only count as a problem if they change to 404/410 or the site disappears.
-KNOWN_BLOCK = {"bbw-me", "vs-me", "kama-in", "nazih-sa"}
+KNOWN_BLOCK = {"bbw-me", "vs-me", "kama-in", "nazih-sa", "nykaa", "forest-essentials", "puravida-br"}
 KNOWN_PREFIX = ("udemy-",)
 problems, notes, lines = [], [], []
 
@@ -61,7 +63,25 @@ except Exception as e:
     links = {}
     problems.append(f"links.json no se puede leer: {e}")
 ok = bad = doubt = known = 0
+switched = []
+
+
+def broken(st, err):
+    return st in (404, 410) or st is None and ("Name or service" in err or "getaddrinfo" in err or "nodename" in err)
+
+
 for lid, d in links.items():
+    # Plan B: main link broken + backup works -> use the backup; main works again -> back to main.
+    if d.get("backup") and d.get("primary"):
+        pst, _, perr = get(d["primary"])
+        if d.get("active", "primary") == "primary" and broken(pst, perr):
+            bst, _, berr = get(d["backup"])
+            if bst and 200 <= bst < 400:
+                d["active"] = "backup"
+                switched.append(f"{lid}: principal roto ({pst or perr}) → usa el respaldo")
+        elif d.get("active") == "backup" and pst and 200 <= pst < 400:
+            d["active"] = "primary"
+            switched.append(f"{lid}: el principal volvió a funcionar → vuelve al principal")
     url = d.get(d.get("active", "primary")) or d.get("primary")
     if not url:
         continue
@@ -69,7 +89,7 @@ for lid, d in links.items():
     if st and 200 <= st < 400:
         ok += 1
         continue
-    if st in (404, 410) or st is None and ("Name or service" in err or "getaddrinfo" in err or "nodename" in err):
+    if broken(st, err):
         bad += 1
         problems.append(f"Enlace roto: {lid} ({st or err})")
         lines.append(f"- ❌ {lid}: {st or err}")
@@ -78,6 +98,12 @@ for lid, d in links.items():
     else:
         doubt += 1
         lines.append(f"- ⚠️ {lid}: {st or err} (dudoso: probarlo a mano en el teléfono)")
+if switched:
+    with open(os.path.join(ROOT, "links.json"), "w", encoding="utf-8") as fh:
+        fh.write("{\n" + ",\n".join("  " + json.dumps(k) + ": " + json.dumps(v) for k, v in links.items()) + "\n}\n")
+    for x in switched:
+        lines.append(f"- 🔁 Plan B: {x}")
+        notes.append(f"Plan B aplicado: {x}")
 lines.append(f"\nResumen: ✅ {ok} bien · ℹ️ {known} bloqueo conocido (abren bien desde RD) · ❌ {bad} rotos · ⚠️ {doubt} dudosos (de {len(links)})")
 if doubt:
     notes.append(f"{doubt} enlace(s) dudoso(s): casi siempre es un bloqueo al servidor de EE. UU.; probar a mano desde RD.")

@@ -4,21 +4,28 @@ on:
     - cron: '7 15 * * 1'   # Mondays 11:07 a.m. Dominican Republic
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   issues: write
 jobs:
   health:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Playwright (phone browser for the start-up test)
         run: pip install playwright && python -m playwright install --with-deps chromium
-      - name: Check the app (only checks and reports, never changes anything)
+      - name: Check the app (reports; only switches broken links to their backup)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/health_check.py
-      - uses: actions/upload-artifact@v4
+      - name: Save Plan B switches (only if links.json changed)
+        run: |
+          if ! git diff --quiet links.json; then
+            git config user.name "kyphara-robot"
+            git config user.email "kyphara-robot@users.noreply.github.com"
+            git add links.json && git commit -m "Plan B: switch broken links to backup" && git push
+          fi
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: kyphara-arranque
