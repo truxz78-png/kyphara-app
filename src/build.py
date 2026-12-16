@@ -36,12 +36,9 @@ G = {
        + S('puravida-br', 'Puravida', 'Puravida', 'Collagen supplements for skin, hair and nails', nt=True),
 'kazakhstan': S('doctorslon-kz', 'Doctorslon', 'Doctorslon', 'Oral care, whitening and beauty care', nt=True),
 'saudi': S('nazih-sa', 'Nazih', 'Nazih', 'Perfumes, makeup and skincare from top brands', nt=True),
-'russia': S('letual-ru', 'Letual', 'Letual', 'Perfumes, makeup and skincare from top brands', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU BY">', 1)
-       + '<p class="note notranslate" lang="ru" data-cc="RU BY" style="margin:-6px 0 10px;font-size:11px">Реклама. ООО «Алькор и Ко». erid: Kra23UZrn</p>\n'
-       + S('rivegauche-ru', 'Rive Gauche', 'Rive Gauche', 'Perfumes, cosmetics and skincare', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU">', 1)
-       + '<p class="note notranslate" lang="ru" data-cc="RU" style="margin:-6px 0 10px;font-size:11px">Реклама. erid: 2SDnjeTbEcy</p>\n'
-       + S('naos-ru', 'NAOS', 'NAOS', 'French dermocosmetics: Bioderma, Institut Esthederm and Etat Pur', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU">', 1)
-       + '<p class="note notranslate" lang="ru" data-cc="RU" style="margin:-6px 0 10px;font-size:11px">Реклама. ООО «НАОС Восток», ИНН 7720394094. erid: 2SDnjdk2Zhb</p>\n',
+'russia': S('letual-ru', 'Letual', 'Letual', 'Perfumes, makeup and skincare from top brands', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU BY">', 1).replace('</a></div>\n', '</a><small class="erid notranslate" lang="ru">Реклама. ООО «Алькор и Ко». erid: Kra23UZrn</small></div>\n', 1)
+       + S('rivegauche-ru', 'Rive Gauche', 'Rive Gauche', 'Perfumes, cosmetics and skincare', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU">', 1).replace('</a></div>\n', '</a><small class="erid notranslate" lang="ru">Реклама. erid: 2SDnjeTbEcy</small></div>\n', 1)
+       + S('naos-ru', 'NAOS', 'NAOS', 'French dermocosmetics: Bioderma, Institut Esthederm and Etat Pur', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU">', 1).replace('</a></div>\n', '</a><small class="erid notranslate" lang="ru">Реклама. ООО «НАОС Восток», ИНН 7720394094. erid: 2SDnjdk2Zhb</small></div>\n', 1),
 'spain': S('miravia-es', 'Miravia', 'Miravia', 'Makeup from popular brands at good prices', nt=True),
 'men': S('ae-beard', 'AliExpress', 'Beard and shaving', 'Beard oils, balms, trimmers and shavers'),
 'shipping': S('planet-express', 'Planet Express', 'US address for your orders', 'Get a US address and ship your online purchases anywhere.', 'Go to')
