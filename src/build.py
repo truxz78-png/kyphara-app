@@ -13,6 +13,7 @@ C = lambda lid, title, desc, brand='Udemy': S(lid, brand, title, desc, 'Browse o
 G = {
 'w-stores': S('shein-beauty', 'SHEIN', 'SHEIN Beauty', 'Makeup, nails, wigs and beauty tools at low prices', nt=True),
 'stores': S('foreo', 'FOREO', 'FOREO', 'Facial cleansing brushes and skincare devices from Sweden', nt=True)
+       + S('tymo', 'TYMO', 'TYMO Beauty', 'Hair straightening brushes, curlers, dryers and flat irons', nt=True)
        + S('sasa', 'Sa Sa', 'Sa Sa', 'Skincare, makeup and fragrances from Asian and international brands', nt=True),
 'makeup': S('ae-makeup', 'AliExpress', 'Makeup', 'Palettes, lipsticks, brushes and makeup kits'),
 'skincare': S('ae-skincare', 'AliExpress', 'Skincare', 'Cleansers, serums, masks and moisturizers'),
@@ -24,7 +25,8 @@ G = {
        + S('hok-makeup', 'HOK Makeup', 'HOK Makeup', 'Makeup and Korean beauty brands', nt=True)
        + S('plum', 'Plum', 'Plum', 'Vegan skincare, hair care and makeup', nt=True)
        + S('kama-in', 'Kama Ayurveda', 'Kama Ayurveda', 'Ayurvedic skincare, hair care and body care', nt=True).replace('<div class="store">', '<div class="store" data-cc="IN">', 1),
-'luxury': S('forest-essentials', 'Forest Essentials', 'Forest Essentials', 'Luxury Ayurvedic skincare, hair care and fragrances from India', nt=True),
+'luxury': S('forest-essentials', 'Forest Essentials', 'Forest Essentials', 'Luxury Ayurvedic skincare, hair care and fragrances from India', nt=True)
+       + S('patrick-ta', 'Patrick Ta', 'Patrick Ta Beauty', 'Prestige makeup by celebrity makeup artist Patrick Ta: blush, lip and face products', nt=True),
 'middle-east': S('bbw-me', 'Bath & Body Works', 'Bath & Body Works', 'Body mists, lotions, shower gels and candles', nt=True)
        + S('vs-me', "Victoria's Secret", "Victoria's Secret Beauty", 'Fragrances, body mists and beauty gift sets', nt=True)
        + S('vperfumes', 'Vperfumes', 'Vperfumes', 'Designer and niche perfumes, bakhoor and gift sets', nt=True)
@@ -34,6 +36,12 @@ G = {
        + S('puravida-br', 'Puravida', 'Puravida', 'Collagen supplements for skin, hair and nails', nt=True),
 'kazakhstan': S('doctorslon-kz', 'Doctorslon', 'Doctorslon', 'Oral care, whitening and beauty care', nt=True),
 'saudi': S('nazih-sa', 'Nazih', 'Nazih', 'Perfumes, makeup and skincare from top brands', nt=True),
+'russia': S('letual-ru', 'Letual', 'Letual', 'Perfumes, makeup and skincare from top brands', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU BY">', 1)
+       + '<p class="note notranslate" lang="ru" data-cc="RU BY" style="margin:-6px 0 10px;font-size:11px">Реклама. ООО «Алькор и Ко». erid: Kra23UZrn</p>\n'
+       + S('rivegauche-ru', 'Rive Gauche', 'Rive Gauche', 'Perfumes, cosmetics and skincare', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU">', 1)
+       + '<p class="note notranslate" lang="ru" data-cc="RU" style="margin:-6px 0 10px;font-size:11px">Реклама. erid: 2SDnjeTbEcy</p>\n'
+       + S('naos-ru', 'NAOS', 'NAOS', 'French dermocosmetics: Bioderma, Institut Esthederm and Etat Pur', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU">', 1)
+       + '<p class="note notranslate" lang="ru" data-cc="RU" style="margin:-6px 0 10px;font-size:11px">Реклама. ООО «НАОС Восток», ИНН 7720394094. erid: 2SDnjdk2Zhb</p>\n',
 'spain': S('miravia-es', 'Miravia', 'Miravia', 'Makeup from popular brands at good prices', nt=True),
 'men': S('ae-beard', 'AliExpress', 'Beard and shaving', 'Beard oils, balms, trimmers and shavers'),
 'shipping': S('planet-express', 'Planet Express', 'US address for your orders', 'Get a US address and ship your online purchases anywhere.', 'Go to')
