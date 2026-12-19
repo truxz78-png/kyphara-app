@@ -45,6 +45,7 @@ G = {
        + S('sozvezdie-ru', 'Sozvezdie Krasoty', 'Sozvezdie Krasoty', 'Cosmetics, skincare, hair care and perfumes', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU">', 1).replace('</a></div>\n', '</a><small class="erid notranslate" lang="ru">Реклама. ООО «МИТРИДАТ», ИНН 7727696979. erid: 2SDnjd7HfwM</small></div>\n', 1)
        + S('aravia-ru', 'ARAVIA', 'ARAVIA Professional', 'Professional skincare, body care and hair removal products', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU BY">', 1).replace('</a></div>\n', '</a><small class="erid notranslate" lang="ru">Реклама. ООО «УЦК «АРАВИЯ», ИНН 7722482483. erid: 2SDnjd2Rz4A</small></div>\n', 1)
        + S('aliexpress-ru', 'AliExpress', 'AliExpress Russia', 'Beauty products at low prices, delivered in Russia and nearby countries', nt=True).replace('<div class="store">', '<div class="store" data-cc="RU BY">', 1).replace('</a></div>\n', '</a><small class="erid notranslate" lang="ru">Реклама. ООО «АЕР Услуги», ИНН 7703380158. erid: 2SDnjea1mMS</small></div>\n', 1),
+'anz': S('alive-au', 'al.ive Body', 'al.ive Body', 'Australian hand and body washes, lotions, hand creams and scented candles', nt=True),
 'spain': S('miravia-es', 'Miravia', 'Miravia', 'Makeup from popular brands at good prices', nt=True),
 'men': S('ae-beard', 'AliExpress', 'Beard and shaving', 'Beard oils, balms, trimmers and shavers'),
 'shipping': S('planet-express', 'Planet Express', 'US address for your orders', 'Get a US address and ship your online purchases anywhere.', 'Go to')

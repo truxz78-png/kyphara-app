@@ -45,5 +45,6 @@
   "aliexpress-ru": {"primary": "https://ali.click/d9qru1r?erid=2SDnjea1mMS", "backup": "", "official": "https://aliexpress.ru/", "active": "primary"},
   "aravia-ru": {"primary": "https://ru.o10o.xyz/6b22658bcbc1b?erid=2SDnjd2Rz4A", "backup": "", "official": "https://aravia.ru/", "active": "primary"},
   "sozvezdie-ru": {"primary": "https://ru.z15o.xyz/6b226781559e0?erid=2SDnjd7HfwM", "backup": "", "official": "https://www.beauty-shop.ru/", "active": "primary"},
-  "iledebeaute-ru": {"primary": "https://ru.io20.info/6b2268e4af3bd?erid=2SDnjd5xSKV", "backup": "", "official": "https://iledebeaute.ru/", "active": "primary"}
+  "iledebeaute-ru": {"primary": "https://ru.io20.info/6b2268e4af3bd?erid=2SDnjd5xSKV", "backup": "", "official": "https://iledebeaute.ru/", "active": "primary"},
+  "alive-au": {"primary": "https://alivebody.prf.hn/click/camref:1101l6A4wm", "backup": "", "official": "https://alivebody.com.au/", "active": "primary"}
 }
