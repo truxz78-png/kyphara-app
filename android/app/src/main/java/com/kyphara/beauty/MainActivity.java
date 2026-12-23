@@ -7,6 +7,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.webkit.JavascriptInterface;
@@ -24,6 +26,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 public class MainActivity extends AppCompatActivity {
     private static final String HOME = "https://truxz78-png.github.io/kyphara-app/";
     private static final String HOST = "truxz78-png.github.io";
@@ -32,6 +38,8 @@ public class MainActivity extends AppCompatActivity {
     private static final int BG = Color.parseColor("#FFF4F7");
     private WebView web;
     private volatile boolean ready = false;
+    private TextToSpeech tts;
+    private volatile boolean ttsOk = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +85,36 @@ public class MainActivity extends AppCompatActivity {
             }
         }, "KyApp");
 
+        // Read-aloud for Ask Kyphara: the WebView has no voice of its own, so the page
+        // uses the phone's text-to-speech through this bridge (window.KyTTS).
+        tts = new TextToSpeech(this, status -> ttsOk = status == TextToSpeech.SUCCESS);
+        tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override public void onStart(String id) { }
+            @Override public void onDone(String id) { if (id.endsWith("#last")) done(); }
+            @Override public void onError(String id) { done(); }
+        });
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public boolean available() { return ttsOk; }
+
+            @JavascriptInterface
+            public void speak(String text, String lang, float rate) {
+                if (!ttsOk || text == null) return;
+                tts.stop();
+                Locale loc = Locale.forLanguageTag(lang == null || lang.isEmpty() ? "en" : lang);
+                if (tts.isLanguageAvailable(loc) >= TextToSpeech.LANG_AVAILABLE) tts.setLanguage(loc);
+                tts.setSpeechRate(Math.max(0.5f, Math.min(2f, rate)));
+                List<String> parts = split(text, 3000);
+                for (int i = 0; i < parts.size(); i++) {
+                    String id = "ky" + i + (i == parts.size() - 1 ? "#last" : "");
+                    tts.speak(parts.get(i), TextToSpeech.QUEUE_ADD, null, id);
+                }
+            }
+
+            @JavascriptInterface
+            public void stop() { if (tts != null) tts.stop(); }
+        }, "KyTTS");
+
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -102,6 +140,39 @@ public class MainActivity extends AppCompatActivity {
         } else {
             web.loadUrl(HOME);
         }
+    }
+
+    private void done() {
+        runOnUiThread(() -> web.evaluateJavascript("window.KyAsk&&KyAsk.ttsDone&&KyAsk.ttsDone()", null));
+    }
+
+    // Text-to-speech accepts about 4000 characters at a time: cut at sentence ends.
+    private static List<String> split(String text, int max) {
+        List<String> out = new ArrayList<>();
+        StringBuilder cur = new StringBuilder();
+        for (String sentence : text.split("(?<=[.!?。！？])\\s+")) {
+            if (cur.length() + sentence.length() + 1 > max && cur.length() > 0) {
+                out.add(cur.toString());
+                cur.setLength(0);
+            }
+            if (sentence.length() > max) sentence = sentence.substring(0, max);
+            if (cur.length() > 0) cur.append(' ');
+            cur.append(sentence);
+        }
+        if (cur.length() > 0) out.add(cur.toString());
+        return out;
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (tts != null) tts.stop();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) tts.shutdown();
+        super.onDestroy();
     }
 
     private void markReady() {

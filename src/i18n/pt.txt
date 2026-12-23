@@ -205,3 +205,8 @@ Sem resultados. Tente outras palavras, por exemplo: batom, pele seca, perfume, p
 Guias
 Lojas
 Pergunte à Kyphara
+Ouvir
+Lento
+Normal
+Rápido
+Parar

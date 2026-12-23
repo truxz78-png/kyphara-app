@@ -205,3 +205,8 @@ No results. Try other words, for example: lipstick, dry skin, perfume, wigs.
 Guides
 Stores
 Ask Kyphara
+Listen
+Slow
+Normal
+Fast
+Stop

@@ -49,6 +49,28 @@ function storeCard(id){ // a copy of the store card already on the page (only ex
   var c=a.closest('.store').cloneNode(true);c.removeAttribute('data-cc');c.classList.add('cc-on');return c;
 }
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+// ---------- read aloud (🔊): phone voice via the app bridge (KyTTS) or the browser voice ----------
+var RATES={slow:0.75,normal:1,fast:1.35},speaking=null;
+function webVoices(){try{return root.speechSynthesis?speechSynthesis.getVoices():[];}catch(e){return [];}}
+function canSpeak(){try{if(root.KyTTS&&KyTTS.available())return true;}catch(e){}return webVoices().length>0;}
+function sayStop(){try{if(root.KyTTS)KyTTS.stop();}catch(e){}try{if(root.speechSynthesis)speechSynthesis.cancel();}catch(e){}if(speaking){speaking.classList.remove('on');speaking=null;}}
+function say(text,rate,btn){
+  sayStop();speaking=btn;btn.classList.add('on');
+  var lg=(document.documentElement.lang||lang||'en');
+  try{if(root.KyTTS&&KyTTS.available()){KyTTS.speak(text,lg,rate);return;}}catch(e){}
+  var vs=webVoices(),base=lg.split('-')[0],v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(base)===0;})[0];
+  var parts=text.match(/[^.!?。！？]+[.!?。！？]*\s*/g)||[text];
+  parts.forEach(function(t,i){var u=new SpeechSynthesisUtterance(t);u.lang=lg;u.rate=rate;if(v)u.voice=v;
+    if(i===parts.length-1)u.onend=function(){if(speaking===btn)sayStop();};speechSynthesis.speak(u);});
+}
+function listenRow(getText){
+  var row=el('div','asklisten');row.appendChild(el('span','asklbl','🔊 '+T('askT-listen')));
+  ['slow','normal','fast'].forEach(function(k){var b=el('button','askspd',T('askT-'+k));b.type='button';
+    b.onclick=function(){if(speaking===b){sayStop();return;}say(getText(),RATES[k],b);};row.appendChild(b);});
+  var st=el('button','askspd askstop','⏹');st.type='button';st.setAttribute('aria-label',T('askT-stop'));st.onclick=sayStop;row.appendChild(st);
+  if(!canSpeak()){row.hidden=true;if(root.speechSynthesis)speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',function(){row.hidden=!canSpeak();});}
+  return row;
+}
 function article(a){
   var d=el('div','askart');
   var es=lang==='es',h=el('h3',null,es?a.te:a.t),p=el('p',null,es?a.es:a.en);
@@ -61,13 +83,14 @@ function article(a){
   if(cards.length){body.appendChild(el('h4',null,T('askT-where')));cards.forEach(function(c){body.appendChild(c);});}
   var src=el('small','asksrc');src.appendChild(el('b',null,T('askT-sources')+' '));src.appendChild(el('span','notranslate',a.src.replace(/\.$/,'')));body.appendChild(src);
   body.appendChild(el('small','askdisc',T('askT-disc')));
+  var lr=listenRow(function(){return h.textContent+'. '+p.textContent;});
   more.onclick=function(){body.hidden=!body.hidden;short.hidden=!body.hidden;more.textContent=T(body.hidden?'askT-more':'askT-less');};
-  d.appendChild(h);d.appendChild(short);d.appendChild(body);d.appendChild(more);
+  d.appendChild(h);d.appendChild(lr);d.appendChild(short);d.appendChild(body);d.appendChild(more);
   if(!es&&lang!=='en'&&root.__tr){root.__tr(h);root.__tr(short);root.__tr(p);}
   return d;
 }
 function run(q){
-  q=(q||'').trim();if(!q)return;
+  q=(q||'').trim();if(!q)return;sayStop();
   out.innerHTML='';out.appendChild(el('p','askwait','…'));
   Promise.all([kb(),toEn(q)]).then(function(r){
     var res=search(r[0],r[1]);out.innerHTML='';out.scrollTop=0;
@@ -79,8 +102,8 @@ function run(q){
   }).catch(function(){out.innerHTML='';out.appendChild(el('p','asknone',T('askT-none')));});
 }
 function open(){if(isOpen)return;isOpen=true;box.classList.add('open');document.body.style.overflow='hidden';try{history.pushState({ask:1},'');}catch(e){}kb();setTimeout(function(){inp.focus();},50);}
-function hide(){isOpen=false;box.classList.remove('open');document.body.style.overflow='';}
-root.KyAsk={close:function(){if(!isOpen)return false;hide();return true;},run:run,search:search};
+function hide(){sayStop();isOpen=false;box.classList.remove('open');document.body.style.overflow='';}
+root.KyAsk={ttsDone:function(){sayStop();},close:function(){if(!isOpen)return false;hide();return true;},run:run,search:search};
 document.getElementById('askBtn').addEventListener('click',open);
 document.getElementById('askclose').addEventListener('click',function(){if(history.state&&history.state.ask)history.back();else hide();});
 document.getElementById('askform').addEventListener('submit',function(e){e.preventDefault();inp.blur();run(inp.value);});
