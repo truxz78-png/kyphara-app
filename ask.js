@@ -70,7 +70,7 @@ function run(q){
   q=(q||'').trim();if(!q)return;
   out.innerHTML='';out.appendChild(el('p','askwait','…'));
   Promise.all([kb(),toEn(q)]).then(function(r){
-    var res=search(r[0],r[1]);out.innerHTML='';
+    var res=search(r[0],r[1]);out.innerHTML='';out.scrollTop=0;
     if(!res.arts.length&&!res.stores.length){out.appendChild(el('p','asknone',T('askT-none')));return;}
     if(res.arts.length){out.appendChild(el('h4',null,T('askT-arts')));res.arts.forEach(function(a){out.appendChild(article(a));});}
     var shown=0,sec=el('div');
@@ -84,6 +84,6 @@ root.KyAsk={close:function(){if(!isOpen)return false;hide();return true;},run:ru
 document.getElementById('askBtn').addEventListener('click',open);
 document.getElementById('askclose').addEventListener('click',function(){if(history.state&&history.state.ask)history.back();else hide();});
 document.getElementById('askform').addEventListener('submit',function(e){e.preventDefault();inp.blur();run(inp.value);});
-[].forEach.call(box.querySelectorAll('.askchips button'),function(b){b.addEventListener('click',function(){inp.value=b.textContent;run(b.dataset.q+' '+b.textContent);});});
+[].forEach.call(box.querySelectorAll('.askchips button'),function(b){b.addEventListener('click',function(){inp.value=b.textContent;inp.blur();run(b.dataset.q+' '+b.textContent);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)document.getElementById('askclose').click();});
 })(typeof window!=='undefined'?window:this);
