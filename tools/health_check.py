@@ -23,6 +23,7 @@ OWNER = "truxz78-png"   # mentioned in the report so GitHub always e-mails it
 # They only count as a problem if they change to 404/410 or the site disappears.
 KNOWN_BLOCK = {"bbw-me", "vs-me", "kama-in", "nazih-sa", "nykaa", "forest-essentials", "puravida-br", "rivegauche-ru"}
 KNOWN_PREFIX = ("udemy-",)
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 problems, notes, lines = [], [], []
 
 
@@ -188,6 +189,17 @@ for repo, major in sorted(uses):
         lines.append(f"- ⚠️ {repo}: v{major} -> hay v{latest}")
     else:
         lines.append(f"- ✅ {repo}@v{major}")
+lines.append("\n## 5. Examen de Ask Kyphara")
+try:
+    r = subprocess.run(['node', os.path.join(ROOT_DIR, 'tools', 'test_ask.js')], capture_output=True, text=True, timeout=60)
+    res = json.loads(r.stdout.strip().splitlines()[-1])
+    lines.append(f"- {'✅' if not res['fail'] else '❌'} {res['ok']}/{res['total']} preguntas de prueba con la guía correcta")
+    for f in res['fail'][:15]:
+        lines.append(f"- ❌ {f}")
+        problems.append(f"Ask Kyphara: {f}")
+except Exception as e:
+    lines.append(f"- ⚠️ no se pudo correr el examen: {e}")
+    notes.append(f"Examen de Ask Kyphara no corrió: {e}")
 lines.append("\nRecordatorio: abrir la app instalada una vez al mes y mirar cómo arranca (ningún robot reemplaza eso).")
 
 # Report --------------------------------------------------------------------

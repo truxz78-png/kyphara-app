@@ -80,3 +80,6 @@ for k, v in G.items(): t = t.replace('@@' + k + '@@', v)
 assert '@@' not in t
 open(p(ROOT, 'index.html'), 'w', encoding='utf-8').write(t)
 print('index.html built:', ', '.join(sorted(FIX)) or 'English only')
+import sys as _s; _s.path.insert(0, SRC)
+import make_kb
+print('kb.json: %d articles, %d stores' % make_kb.build(os.path.dirname(SRC), G, L))

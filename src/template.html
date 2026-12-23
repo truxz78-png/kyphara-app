@@ -8,6 +8,25 @@
 #vbox.open{display:flex}
 #vbox video{max-width:100%;max-height:86vh;aspect-ratio:9/16;border-radius:16px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 #vclose{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--pink);font:700 20px Inter,sans-serif;cursor:pointer}
+.herobtns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 12px}.herobtns .promo{margin:0}
+#askbox{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
+#askbox.open{display:flex}
+#askbox .askhead{background:linear-gradient(135deg,#F2097F,#FF3D6E 60%,#FF9A5C);color:#fff;padding:14px 16px 12px;position:relative}
+#askbox .askhead h2{margin:0;font:700 24px/1.2 "Cormorant Garamond",Georgia,serif;color:#fff}
+#askbox .askhead p{margin:4px 44px 10px 0;font-size:13px;opacity:.95}
+#askclose{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--pink);font:700 18px Inter,sans-serif;cursor:pointer}
+#askform{display:flex;gap:6px}#askq{flex:1;min-width:0;border:0;border-radius:999px;padding:10px 14px;font:15px Inter,sans-serif}
+#askform button{border:0;border-radius:999px;background:#fff;color:var(--pink);font:600 14px Inter,sans-serif;padding:0 14px;cursor:pointer}
+.askchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.askchips button{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:4px 10px;font:500 12px Inter,sans-serif;cursor:pointer}
+#askout{flex:1;overflow:auto;padding:8px 16px 40px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+#askout h4{margin:16px 0 8px;color:var(--pink);font:600 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.askart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.askart h3{margin:0 0 6px;font:700 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--pink)}
+.askart p{margin:0 0 8px;font-size:14px}.askart .store{margin:8px 0}
+.askmore{border:0;background:none;color:var(--pink);font:600 13px Inter,sans-serif;text-decoration:underline;padding:0;cursor:pointer}
+.asksrc,.askdisc{display:block;color:var(--muted);font-size:11px;margin-top:8px}.askdisc{font-style:italic}
+.asknone,.askwait{color:var(--muted);text-align:center;margin-top:24px}
+#askT{display:none}
 </style><script>(function(){var l=null;try{l=localStorage.getItem("kyphara-lang")}catch(e){}l=l||(navigator.languages&&navigator.languages[0])||navigator.language||"en";if(!/^en/i.test(l)){var h=document.documentElement;h.classList.add("trw");setTimeout(function(){h.classList.remove("trw")},10000);}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
@@ -74,7 +93,7 @@ footer a{margin:0 8px}
 <img class="logo" src="icon-192.png" alt="Kyphara" width="96" height="96">
 <h1 class="notranslate" translate="no">KYPHARA</h1>
 <p class="tag">Beauty stores from around the world, package forwarding and online beauty courses — all in one place</p>
-<button type="button" class="promo" id="promoBtn"><span class="pl notranslate" translate="no">▶</span><span>See how it works</span></button>
+<div class="herobtns"><button type="button" class="promo" id="promoBtn"><span class="pl notranslate" translate="no">▶</span><span>See how it works</span></button><button type="button" class="promo" id="askBtn"><span class="pl notranslate" translate="no">🔍</span><span>Ask Kyphara</span></button></div>
 <div class="wrap"><div class="disc" id="disc">Why Kyphara is free: we may earn a small commission when you shop through our links, at no extra cost to you. <button type="button" id="discBtn">About these links</button>
 <p>Kyphara is an independent guide. Every button opens a partner store's own website, where you see their prices, shipping and returns. Purchases, payments and customer service happen on the store's site, not in Kyphara.</p></div></div>
 </header>
@@ -219,7 +238,7 @@ const opened=[];let fromPop=false;
 document.querySelectorAll('section details').forEach(d=>d.addEventListener('toggle',()=>{const id=d.parentElement.id;
  if(d.open){if(fromPop)return;opened.push(id);history.pushState({sec:id},'');}
  else if(!fromPop){const i=opened.lastIndexOf(id);if(i>-1){opened.splice(i,1);if(history.state&&history.state.sec===id){fromPop=true;history.back();}}}}));
-addEventListener('popstate',()=>{if(fromPop){fromPop=false;return;}const id=opened.pop();if(!id)return;const d=document.querySelector('#'+id+' details');if(d&&d.open){fromPop=true;d.open=false;setTimeout(()=>{fromPop=false},0);const t=document.getElementById(id);if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView();}});
+addEventListener('popstate',()=>{if(window.KyAsk&&KyAsk.close())return;if(fromPop){fromPop=false;return;}const id=opened.pop();if(!id)return;const d=document.querySelector('#'+id+' details');if(d&&d.open){fromPop=true;d.open=false;setTimeout(()=>{fromPop=false},0);const t=document.getElementById(id);if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView();}});
 // skin type
 const SKIN=[['Dry skin','Use a creamy cleanser and a rich moisturizer. Avoid very hot water.'],['Oily skin','Use a gel cleanser and a light, oil-free moisturizer. Do not skip moisturizer.'],['Combination skin','Use a gentle cleanser, a light moisturizer, and blotting papers for shiny areas.'],['Normal skin','Keep it simple: gentle cleanser, moisturizer and daily sunscreen.'],['Sensitive skin','Choose fragrance-free products and test each new product before using it on your face.']];
 document.getElementById('skin').onchange=function(){const o=document.getElementById('skinOut');const i=this.selectedIndex;o.innerHTML=i?'<b>'+SKIN[i-1][0]+'</b><br><span>'+SKIN[i-1][1]+'</span>':'';if(window.__tr)window.__tr(o);};
@@ -254,5 +273,12 @@ b.addEventListener('click',e=>{if(e.target===b)shut();});
 v.addEventListener('ended',shut);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();});})();
 </script>
+<div id="askbox" role="dialog" aria-modal="true"><div class="askhead"><button type="button" id="askclose" class="notranslate" translate="no" aria-label="Close">✕</button>
+<h2>Ask <span class="notranslate" translate="no">Kyphara</span></h2><p>Tell us what you need in your own words. We search only Kyphara's guides and stores.</p>
+<form id="askform"><input id="askq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search"><button type="submit">Search</button></form>
+<div class="askchips"><button type="button" data-q="dark spots">Dark spots</button><button type="button" data-q="dry skin">Dry skin</button><button type="button" data-q="lipstick">Lipstick</button><button type="button" data-q="wigs">Wigs</button><button type="button" data-q="perfume gift">Perfume gift</button><button type="button" data-q="beard">Beard care</button></div></div>
+<div id="askout"></div>
+<div id="askT"><span id="askT-more">Read more</span><span id="askT-less">Show less</span><span id="askT-where">Where to find it in Kyphara</span><span id="askT-sources">Sources:</span><span id="askT-disc">General information, not medical advice. For health problems, see a doctor or dermatologist.</span><span id="askT-none">No results. Try other words, for example: lipstick, dry skin, perfume, wigs.</span><span id="askT-arts">Guides</span><span id="askT-stores">Stores</span></div></div>
+<script src="ask.js"></script>
 </body>
 </html>
